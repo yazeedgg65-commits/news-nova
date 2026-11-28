@@ -4,14 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>أخبار Nova</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #f6f8fc;
       --bg-card: #ffffff;
       --text-main: #1f1f1f;
       --text-muted: #5f6368;
-      --blue: #1a73e8;
+      --accent: #1a73e8;
       --border: #e3e3e3;
       --search-bg: #f1f3f4;
       --hover-bg: #f8f9fa;
@@ -22,7 +24,7 @@
       --bg-card: #1e1f20;
       --text-main: #e3e3e3;
       --text-muted: #9aa0a6;
-      --blue: #8ab4f8;
+      --accent: #8ab4f8;
       --border: #333537;
       --search-bg: #282a2c;
       --hover-bg: #282a2c;
@@ -32,13 +34,17 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
 
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
       transition: background-color 0.2s;
+    }
+
+    input, button, select, textarea {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
 
     /* الهيدر */
@@ -64,18 +70,22 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
     }
 
-    .g-blue { color: #4285F4; }
-    .g-red { color: #EA4335; }
-    .g-yellow { color: #FBBC05; }
-    .g-green { color: #34A853; }
-    .brand-sub { color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+    .nova-logo {
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
     .search-wrapper {
       flex: 1;
@@ -131,7 +141,7 @@
       border: none;
       color: var(--text-muted);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 10px 4px;
       cursor: pointer;
       position: relative;
@@ -143,7 +153,8 @@
     }
 
     .tab-btn.active {
-      color: var(--blue);
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .tab-btn.active::after {
@@ -153,11 +164,11 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: var(--blue);
+      background: var(--accent);
       border-radius: 3px 3px 0 0;
     }
 
-    /* التخطيط الرئيسي المشابه لـ Google News */
+    /* التخطيط الرئيسي */
     .container {
       max-width: 1180px;
       margin: 22px auto;
@@ -176,6 +187,7 @@
     .briefing-header p {
       font-size: 13px;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .layout-grid {
@@ -201,7 +213,7 @@
     .panel-title {
       font-size: 19px;
       font-weight: 700;
-      color: var(--blue);
+      color: var(--accent);
       padding-bottom: 12px;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
@@ -255,7 +267,7 @@
       text-decoration: underline;
     }
 
-    /* صفوف الأخبار مع صورة مربعة على اليسار */
+    /* صفوف الأخبار مع صورة مربعة */
     .news-row {
       display: flex;
       justify-content: space-between;
@@ -284,20 +296,25 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .source-dot {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 4px;
-      background: var(--blue);
+      background: var(--accent);
       color: #fff;
-      font-size: 9px;
+      font-size: 10px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    body.dark .source-dot {
+      color: #131314;
     }
 
     .row-title {
@@ -351,7 +368,6 @@
       background: var(--search-bg);
     }
 
-    /* تأثير التحميل (Skeleton) */
     .skeleton {
       padding: 40px;
       text-align: center;
@@ -365,10 +381,8 @@
   <header>
     <div class="header-top">
       <div class="brand" onclick="resetApp()">
-        <span>
-          <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
-        </span>
         <span class="brand-sub">أخبار</span>
+        <span class="nova-logo">Nova</span>
       </div>
 
       <div class="search-wrapper">
@@ -391,7 +405,7 @@
 
   <div class="container">
     <div class="briefing-header">
-      <h1 id="pageTitle">موجز الأخبار</h1>
+      <h1 id="pageTitle">موجز أخبار Nova</h1>
       <p id="dateText"></p>
     </div>
 
@@ -400,7 +414,7 @@
       <section class="panel">
         <div class="panel-title">
           <span id="mainSectionTitle">أهم الأخبار</span>
-          <span style="font-size: 13px; color: var(--text-muted);">تغطية شاملة</span>
+          <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">تغطية شاملة</span>
         </div>
         <div id="mainFeed">
           <div class="skeleton">جاري تجميع الأخبار وصورها من المصادر...</div>
@@ -448,7 +462,6 @@
       return `منذ ${Math.floor(hrs / 24)} ي`;
     }
 
-    // صورة احتياطية أنيقة في حال حجب الموقع للصور
     function getFallbackImg(seed) {
       return `https://picsum.photos/seed/${encodeURIComponent(seed)}/400/260`;
     }
@@ -470,7 +483,6 @@
 
         const hero = articles[0];
         const rest = articles.slice(1, 15);
-
         const heroImg = hero.image || getFallbackImg(hero.title.slice(0, 10));
 
         let html = `
@@ -558,7 +570,6 @@
       tabs[0].click();
     }
 
-    // تشغيل التطبيق
     fetchMainNews('top');
     fetchSideNews();
   </script>
