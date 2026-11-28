@@ -1,12 +1,13 @@
 {
   "name": "arabic-google-news-clone",
-  "version": "1.0.0",
-  "description": "تطبيق أخبار شبيه بأخبار Google",
+  "version": "2.0.0",
+  "description": "نسخة مطابقة لأخبار Google مع جلب الصور الحقيقية",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
+    "cheerio": "^1.0.0",
     "cors": "^2.8.5",
     "express": "^4.18.2",
     "rss-parser": "^3.13.0"
