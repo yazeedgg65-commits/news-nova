@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أخبارك - واجهة إخبارية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>أخبار Google</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #f6f8fc;
-      --surface-color: #ffffff;
-      --text-primary: #1f1f1f;
-      --text-secondary: #5f6368;
-      --accent-color: #1a73e8;
-      --border-color: #e0e0e0;
-      --hover-bg: #f1f3f4;
+      --bg-page: #f6f8fc;
+      --bg-card: #ffffff;
+      --text-main: #1f1f1f;
+      --text-muted: #5f6368;
+      --blue: #1a73e8;
+      --border: #e3e3e3;
+      --search-bg: #f1f3f4;
+      --hover-bg: #f8f9fa;
     }
 
     body.dark {
-      --bg-color: #141414;
-      --surface-color: #1f1f1f;
-      --text-primary: #e8eaed;
-      --text-secondary: #9aa0a6;
-      --accent-color: #8ab4f8;
-      --border-color: #3c4043;
-      --hover-bg: #292a2d;
+      --bg-page: #131314;
+      --bg-card: #1e1f20;
+      --text-main: #e3e3e3;
+      --text-muted: #9aa0a6;
+      --blue: #8ab4f8;
+      --border: #333537;
+      --search-bg: #282a2c;
+      --hover-bg: #282a2c;
     }
 
     * {
@@ -34,335 +36,531 @@
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      transition: background-color 0.2s, color 0.2s;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s;
     }
 
-    /* الشريط العلوي */
+    /* الهيدر */
     header {
-      background-color: var(--surface-color);
-      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 12px 24px;
     }
 
-    .top-bar {
-      max-width: 1200px;
+    .header-top {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-primary);
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      font-size: 22px;
+      font-weight: 700;
       cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
     }
 
-    .logo span {
-      color: var(--accent-color);
-    }
+    .g-blue { color: #4285F4; }
+    .g-red { color: #EA4335; }
+    .g-yellow { color: #FBBC05; }
+    .g-green { color: #34A853; }
+    .brand-sub { color: var(--text-muted); font-weight: 600; margin-right: 4px; }
 
-    .search-box {
+    .search-wrapper {
       flex: 1;
-      max-width: 600px;
+      max-width: 680px;
+      background: var(--search-bg);
+      border-radius: 8px;
       display: flex;
-      background-color: var(--hover-bg);
-      border-radius: 24px;
-      padding: 8px 16px;
+      align-items: center;
+      padding: 8px 14px;
+      gap: 10px;
       border: 1px solid transparent;
     }
 
-    .search-box:focus-within {
-      background-color: var(--surface-color);
-      border-color: var(--accent-color);
-      box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    .search-wrapper:focus-within {
+      background: var(--bg-card);
+      border-color: var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
     }
 
-    .search-box input {
+    .search-wrapper input {
       width: 100%;
       border: none;
       background: transparent;
-      color: var(--text-primary);
+      color: var(--text-main);
       font-size: 15px;
       outline: none;
     }
 
-    .theme-btn {
-      background: var(--hover-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 8px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    /* شريط التصنيفات */
-    nav {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .tab {
+    .theme-toggle {
       background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      padding: 8px 16px;
-      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 18px;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
-      transition: 0.2s;
     }
 
-    .tab:hover {
-      background-color: var(--hover-bg);
-      color: var(--text-primary);
-    }
-
-    .tab.active {
-      background-color: var(--accent-color);
-      color: #fff;
-    }
-
-    body.dark .tab.active {
-      color: #141414;
-    }
-
-    /* المحتوى الرئيسي */
-    main {
-      max-width: 1200px;
-      margin: 24px auto;
-      padding: 0 24px;
-    }
-
-    .section-header {
+    /* التبويبات */
+    .tabs-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
+      gap: 24px;
+      overflow-x: auto;
     }
 
-    .section-title {
-      font-size: 22px;
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 4px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      color: var(--blue);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--blue);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* التخطيط الرئيسي المشابه لـ Google News */
+    .container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 20px;
+    }
+
+    .briefing-header {
+      margin-bottom: 18px;
+    }
+
+    .briefing-header h1 {
+      font-size: 26px;
       font-weight: 700;
     }
 
-    .date-display {
-      color: var(--text-secondary);
-      font-size: 14px;
+    .briefing-header p {
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
-    /* شبكة الأخبار */
-    .news-grid {
+    .layout-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: 2fr 1fr;
       gap: 20px;
+      align-items: start;
     }
 
-    .card {
-      background-color: var(--surface-color);
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
       border-radius: 16px;
-      border: 1px solid var(--border-color);
-      overflow: hidden;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, box-shadow 0.2s;
+      align-items: center;
+    }
+
+    /* الخبر الرئيسي الكبير (Hero Story) */
+    .hero-story {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
       text-decoration: none;
       color: inherit;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    @media (max-width: 600px) {
+      .hero-story {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .card-img {
+    .hero-img {
       width: 100%;
-      height: 180px;
+      height: 210px;
+      border-radius: 12px;
       object-fit: cover;
-      background-color: var(--hover-bg);
+      background: var(--search-bg);
     }
 
-    .card-body {
-      padding: 16px;
+    .hero-content {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .source-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-color);
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .card-snippet {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .card-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-color);
-      font-size: 12px;
-      color: var(--text-secondary);
-      display: flex;
       justify-content: space-between;
     }
 
-    /* حالة التحميل */
-    .loader {
+    .hero-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 8px 0;
+    }
+
+    .hero-story:hover .hero-title,
+    .news-row:hover .row-title,
+    .side-item:hover .side-title {
+      text-decoration: underline;
+    }
+
+    /* صفوف الأخبار مع صورة مربعة على اليسار */
+    .news-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .news-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .row-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .source-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .source-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .row-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .time-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .row-thumb {
+      width: 110px;
+      height: 110px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--search-bg);
+    }
+
+    /* العمود الجانبي */
+    .side-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .side-item:last-child {
+      border-bottom: none;
+    }
+
+    .side-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 4px 0;
+    }
+
+    .side-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--search-bg);
+    }
+
+    /* تأثير التحميل (Skeleton) */
+    .skeleton {
+      padding: 40px;
       text-align: center;
-      padding: 60px;
-      font-size: 18px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
+      font-size: 15px;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="top-bar">
-      <div class="logo" onclick="resetHome()">أخبار<span>Live</span></div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن مواضيع، شركات، أو أحداث...">
+    <div class="header-top">
+      <div class="brand" onclick="resetApp()">
+        <span>
+          <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+        </span>
+        <span class="brand-sub">أخبار</span>
       </div>
-      <button class="theme-btn" id="themeToggle">الوضع الليلي</button>
+
+      <div class="search-wrapper">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="البحث عن مواضيع ومواقع ومصادر">
+      </div>
+
+      <button class="theme-toggle" id="themeBtn">🌙 داكن</button>
     </div>
-    <nav id="categoryTabs">
-      <button class="tab active" data-cat="top">أهم الأخبار</button>
-      <button class="tab" data-cat="tech">تكنولوجيا</button>
-      <button class="tab" data-cat="sports">رياضة</button>
-      <button class="tab" data-cat="business">أعمال واقتصاد</button>
-      <button class="tab" data-cat="science">علوم</button>
-    </nav>
+
+    <div class="tabs-bar" id="tabsBar">
+      <button class="tab-btn active" data-cat="top">الصفحة الرئيسية</button>
+      <button class="tab-btn" data-cat="local">أخبار محلية</button>
+      <button class="tab-btn" data-cat="tech">تكنولوجيا</button>
+      <button class="tab-btn" data-cat="sports">رياضة</button>
+      <button class="tab-btn" data-cat="business">أعمال</button>
+      <button class="tab-btn" data-cat="science">علوم</button>
+    </div>
   </header>
 
-  <main>
-    <div class="section-header">
-      <h1 class="section-title" id="currentHeading">أهم الأخبار العاجلة</h1>
-      <span class="date-display" id="todayDate"></span>
+  <div class="container">
+    <div class="briefing-header">
+      <h1 id="pageTitle">موجز الأخبار</h1>
+      <p id="dateText"></p>
     </div>
-    <div id="newsContainer" class="news-grid">
-      <div class="loader">جاري جلب أحدث الأخبار...</div>
+
+    <div class="layout-grid">
+      <!-- العمود الرئيسي -->
+      <section class="panel">
+        <div class="panel-title">
+          <span id="mainSectionTitle">أهم الأخبار</span>
+          <span style="font-size: 13px; color: var(--text-muted);">تغطية شاملة</span>
+        </div>
+        <div id="mainFeed">
+          <div class="skeleton">جاري تجميع الأخبار وصورها من المصادر...</div>
+        </div>
+      </section>
+
+      <!-- العمود الجانبي -->
+      <aside class="panel">
+        <div class="panel-title">
+          <span>أخبار محلية وعاجلة</span>
+        </div>
+        <div id="sideFeed">
+          <div class="skeleton">جاري التحميل...</div>
+        </div>
+      </aside>
     </div>
-  </main>
+  </div>
 
   <script>
-    const newsContainer = document.getElementById('newsContainer');
+    const mainFeed = document.getElementById('mainFeed');
+    const sideFeed = document.getElementById('sideFeed');
     const searchInput = document.getElementById('searchInput');
-    const tabs = document.querySelectorAll('.tab');
-    const currentHeading = document.getElementById('currentHeading');
-    const themeToggle = document.getElementById('themeToggle');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const mainSectionTitle = document.getElementById('mainSectionTitle');
+    const themeBtn = document.getElementById('themeBtn');
 
-    // عرض تاريخ اليوم
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('ar-SA', options);
-
-    // تبديل الوضع الليلي
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      themeToggle.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
+    // التاريخ
+    document.getElementById('dateText').textContent = new Date().toLocaleDateString('ar-SA', {
+      weekday: 'long', day: 'numeric', month: 'long'
     });
 
-    // حساب الوقت المنقضي منذ نشر الخبر
-    function timeAgo(dateString) {
-      const seconds = Math.floor((new Date() - new Date(dateString)) / 1000);
-      if (isNaN(seconds) || seconds < 60) return 'الآن';
-      const minutes = Math.floor(seconds / 60);
-      if (minutes < 60) return `منذ ${minutes} دقيقة`;
-      const hours = Math.floor(minutes / 60);
-      if (hours < 24) return `منذ ${hours} ساعة`;
-      const days = Math.floor(hours / 24);
-      return `منذ ${days} يوم`;
+    // الوضع الليلي
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ فاتح' : '🌙 داكن';
+    });
+
+    function timeAgo(dateStr) {
+      const diff = Math.floor((new Date() - new Date(dateStr)) / 1000);
+      if (isNaN(diff) || diff < 60) return 'الآن';
+      const mins = Math.floor(diff / 60);
+      if (mins < 60) return `منذ ${mins} د`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `منذ ${hrs} س`;
+      return `منذ ${Math.floor(hrs / 24)} ي`;
     }
 
-    // جلب الأخبار وعرضها
-    async function loadNews(category = 'top', query = '') {
-      newsContainer.innerHTML = '<div class="loader">جاري تحميل الأخبار...</div>';
+    // صورة احتياطية أنيقة في حال حجب الموقع للصور
+    function getFallbackImg(seed) {
+      return `https://picsum.photos/seed/${encodeURIComponent(seed)}/400/260`;
+    }
+
+    async function fetchMainNews(category = 'top', query = '') {
+      mainFeed.innerHTML = '<div class="skeleton">جاري جلب أحدث الأخبار...</div>';
       try {
-        const url = query 
-          ? `/api/news?q=${encodeURIComponent(query)}` 
+        const url = query
+          ? `/api/news?q=${encodeURIComponent(query)}`
           : `/api/news?category=${category}`;
-        
         const res = await fetch(url);
         const data = await res.json();
+        const articles = data.articles || [];
 
-        if (!data.articles || data.articles.length === 0) {
-          newsContainer.innerHTML = '<div class="loader">لا توجد أخبار مطابقة حالياً.</div>';
+        if (articles.length === 0) {
+          mainFeed.innerHTML = '<div class="skeleton">لا توجد نتائج مطابقة.</div>';
           return;
         }
 
-        newsContainer.innerHTML = data.articles.map(article => `
-          <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="card">
-            ${article.image ? `<img src="${article.image}" class="card-img" alt="صورة الخبر" onerror="this.style.display='none'">` : ''}
-            <div class="card-body">
-              <span class="source-tag">${article.source}</span>
-              <h2 class="card-title">${article.title}</h2>
-              ${!article.image && article.snippet ? `<p class="card-snippet">${article.snippet}</p>` : ''}
-            </div>
-            <div class="card-footer">
-              <span>${timeAgo(article.pubDate)}</span>
-              <span>اقرأ المزيد ↗</span>
+        const hero = articles[0];
+        const rest = articles.slice(1, 15);
+
+        const heroImg = hero.image || getFallbackImg(hero.title.slice(0, 10));
+
+        let html = `
+          <a href="${hero.link}" target="_blank" rel="noopener noreferrer" class="hero-story">
+            <img src="${heroImg}" class="hero-img" alt="" onerror="this.src='${getFallbackImg('news1')}'">
+            <div class="hero-content">
+              <div>
+                <div class="source-badge">
+                  <span class="source-dot">${hero.source.charAt(0)}</span>
+                  <span>${hero.source}</span>
+                </div>
+                <h2 class="hero-title">${hero.title}</h2>
+              </div>
+              <span class="time-label">${timeAgo(hero.pubDate)}</span>
             </div>
           </a>
-        `).join('');
-      } catch (err) {
-        newsContainer.innerHTML = '<div class="loader">حدث خطأ أثناء الاتصال بالخادم.</div>';
+        `;
+
+        html += rest.map((item, idx) => {
+          const thumb = item.image || getFallbackImg(item.title.slice(0, 8) + idx);
+          return `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="news-row">
+              <div class="row-text">
+                <div class="source-badge">
+                  <span class="source-dot">${item.source.charAt(0)}</span>
+                  <span>${item.source}</span>
+                </div>
+                <h3 class="row-title">${item.title}</h3>
+                <span class="time-label">${timeAgo(item.pubDate)}</span>
+              </div>
+              <img src="${thumb}" class="row-thumb" alt="" onerror="this.src='${getFallbackImg('item' + idx)}'">
+            </a>
+          `;
+        }).join('');
+
+        mainFeed.innerHTML = html;
+      } catch {
+        mainFeed.innerHTML = '<div class="skeleton">تعذر الاتصال بالخادم.</div>';
       }
     }
 
-    // التنقل بين التصنيفات
+    async function fetchSideNews() {
+      try {
+        const res = await fetch('/api/news?category=local');
+        const data = await res.json();
+        const articles = (data.articles || []).slice(0, 8);
+
+        sideFeed.innerHTML = articles.map((item, idx) => {
+          const thumb = item.image || getFallbackImg('local' + idx);
+          return `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="side-item">
+              <div>
+                <div class="source-badge">${item.source}</div>
+                <h4 class="side-title">${item.title}</h4>
+                <span class="time-label">${timeAgo(item.pubDate)}</span>
+              </div>
+              <img src="${thumb}" class="side-thumb" alt="" onerror="this.src='${getFallbackImg('side' + idx)}'">
+            </a>
+          `;
+        }).join('');
+      } catch {
+        sideFeed.innerHTML = '<div class="skeleton">تعذر تحميل الأخبار المحلية.</div>';
+      }
+    }
+
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         searchInput.value = '';
-        currentHeading.textContent = tab.textContent;
-        loadNews(tab.dataset.cat);
+        mainSectionTitle.textContent = tab.textContent;
+        fetchMainNews(tab.dataset.cat);
       });
     });
 
-    // البحث عند الضغط على Enter
     searchInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter' && searchInput.value.trim() !== '') {
+      if (e.key === 'Enter' && searchInput.value.trim()) {
         tabs.forEach(t => t.classList.remove('active'));
-        currentHeading.textContent = `نتائج البحث عن: "${searchInput.value}"`;
-        loadNews('', searchInput.value.trim());
+        mainSectionTitle.textContent = `نتائج البحث: ${searchInput.value}`;
+        fetchMainNews('', searchInput.value.trim());
       }
     });
 
-    function resetHome() {
+    function resetApp() {
       tabs[0].click();
     }
 
-    // التحميل الأولي
-    loadNews('top');
+    // تشغيل التطبيق
+    fetchMainNews('top');
+    fetchSideNews();
   </script>
 </body>
 </html>
