@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أخبارك - واجهة إخبارية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f6f8fc;
+      --surface-color: #ffffff;
+      --text-primary: #1f1f1f;
+      --text-secondary: #5f6368;
+      --accent-color: #1a73e8;
+      --border-color: #e0e0e0;
+      --hover-bg: #f1f3f4;
+    }
+
+    body.dark {
+      --bg-color: #141414;
+      --surface-color: #1f1f1f;
+      --text-primary: #e8eaed;
+      --text-secondary: #9aa0a6;
+      --accent-color: #8ab4f8;
+      --border-color: #3c4043;
+      --hover-bg: #292a2d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 24px;
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 600px;
+      display: flex;
+      background-color: var(--hover-bg);
+      border-radius: 24px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+    }
+
+    .search-box:focus-within {
+      background-color: var(--surface-color);
+      border-color: var(--accent-color);
+      box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .theme-btn {
+      background: var(--hover-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* شريط التصنيفات */
+    nav {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .tab:hover {
+      background-color: var(--hover-bg);
+      color: var(--text-primary);
+    }
+
+    .tab.active {
+      background-color: var(--accent-color);
+      color: #fff;
+    }
+
+    body.dark .tab.active {
+      color: #141414;
+    }
+
+    /* المحتوى الرئيسي */
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .date-display {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* شبكة الأخبار */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background-color: var(--hover-bg);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .card-snippet {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* حالة التحميل */
+    .loader {
+      text-align: center;
+      padding: 60px;
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="logo" onclick="resetHome()">أخبار<span>Live</span></div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن مواضيع، شركات، أو أحداث...">
+      </div>
+      <button class="theme-btn" id="themeToggle">الوضع الليلي</button>
+    </div>
+    <nav id="categoryTabs">
+      <button class="tab active" data-cat="top">أهم الأخبار</button>
+      <button class="tab" data-cat="tech">تكنولوجيا</button>
+      <button class="tab" data-cat="sports">رياضة</button>
+      <button class="tab" data-cat="business">أعمال واقتصاد</button>
+      <button class="tab" data-cat="science">علوم</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h1 class="section-title" id="currentHeading">أهم الأخبار العاجلة</h1>
+      <span class="date-display" id="todayDate"></span>
+    </div>
+    <div id="newsContainer" class="news-grid">
+      <div class="loader">جاري جلب أحدث الأخبار...</div>
+    </div>
+  </main>
+
+  <script>
+    const newsContainer = document.getElementById('newsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const tabs = document.querySelectorAll('.tab');
+    const currentHeading = document.getElementById('currentHeading');
+    const themeToggle = document.getElementById('themeToggle');
+
+    // عرض تاريخ اليوم
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('ar-SA', options);
+
+    // تبديل الوضع الليلي
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
+    });
+
+    // حساب الوقت المنقضي منذ نشر الخبر
+    function timeAgo(dateString) {
+      const seconds = Math.floor((new Date() - new Date(dateString)) / 1000);
+      if (isNaN(seconds) || seconds < 60) return 'الآن';
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `منذ ${minutes} دقيقة`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `منذ ${hours} ساعة`;
+      const days = Math.floor(hours / 24);
+      return `منذ ${days} يوم`;
+    }
+
+    // جلب الأخبار وعرضها
+    async function loadNews(category = 'top', query = '') {
+      newsContainer.innerHTML = '<div class="loader">جاري تحميل الأخبار...</div>';
+      try {
+        const url = query 
+          ? `/api/news?q=${encodeURIComponent(query)}` 
+          : `/api/news?category=${category}`;
+        
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.articles || data.articles.length === 0) {
+          newsContainer.innerHTML = '<div class="loader">لا توجد أخبار مطابقة حالياً.</div>';
+          return;
+        }
+
+        newsContainer.innerHTML = data.articles.map(article => `
+          <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="card">
+            ${article.image ? `<img src="${article.image}" class="card-img" alt="صورة الخبر" onerror="this.style.display='none'">` : ''}
+            <div class="card-body">
+              <span class="source-tag">${article.source}</span>
+              <h2 class="card-title">${article.title}</h2>
+              ${!article.image && article.snippet ? `<p class="card-snippet">${article.snippet}</p>` : ''}
+            </div>
+            <div class="card-footer">
+              <span>${timeAgo(article.pubDate)}</span>
+              <span>اقرأ المزيد ↗</span>
+            </div>
+          </a>
+        `).join('');
+      } catch (err) {
+        newsContainer.innerHTML = '<div class="loader">حدث خطأ أثناء الاتصال بالخادم.</div>';
+      }
+    }
+
+    // التنقل بين التصنيفات
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        searchInput.value = '';
+        currentHeading.textContent = tab.textContent;
+        loadNews(tab.dataset.cat);
+      });
+    });
+
+    // البحث عند الضغط على Enter
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && searchInput.value.trim() !== '') {
+        tabs.forEach(t => t.classList.remove('active'));
+        currentHeading.textContent = `نتائج البحث عن: "${searchInput.value}"`;
+        loadNews('', searchInput.value.trim());
+      }
+    });
+
+    function resetHome() {
+      tabs[0].click();
+    }
+
+    // التحميل الأولي
+    loadNews('top');
+  </script>
+</body>
+</html>
